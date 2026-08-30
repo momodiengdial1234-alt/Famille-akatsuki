@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>FAMILLE AKATSUKI</title>
+<style>
+  body{background:#000;background-image: radial-gradient(circle at 50% 50%, rgba(255,0,0,0.3) 0%, #000 70%);color:#ff1a1a;font-family:Arial;text-align:center;padding:20px;}
+  h1{font-size:2.5rem;text-shadow:0 0 20px #ff0000;animation:glow 2s infinite;}
+  @keyframes glow{0%,100%{text-shadow:0 0 20px #ff0000;}50%{text-shadow:0 0 40px #ff0000;}}
+  .box{background:rgba(20,0,0,0.9);border:2px solid #ff0000;border-radius:20px;padding:20px;margin:20px auto;max-width:400px;}
+  input,select,textarea,button{padding:12px;margin:8px 0;border-radius:10px;border:2px solid #ff0000;background:#1a0000;color:#ff1a1a;font-size:16px;width:90%;}
+  button{cursor:pointer;font-weight:bold;}
+  button:hover{background:#ff0000;color:#000;}
+  .btn-whatsapp{background:#25D366;border-color:#25D366;color:#fff;}
+  .btn-gmail{background:#D44638;border-color:#D44638;color:#fff;}
+</style>
+</head>
+<body>
+<h1>🔥 FAMILLE AKATSUKI 🔥</h1>
+<p>Signale un problème ou rejoins-nous</p>
+
+<div class="box">
+  <h2>FORMULAIRE DE CONTACT</h2>
+  <input type="text" id="nom" placeholder="Ton nom">
+  <input type="text" id="numero" placeholder="Ton numéro WhatsApp ex: 77...">
+  <input type="email" id="email" placeholder="Ton Gmail">
+  <select id="sujet">
+    <option value="">-- Choisir le type --</option>
+    <option value="Akatsuki abusé">1. Akatsuki abusé</option>
+    <option value="Akatsuki rapport">2. Akatsuki rapport</option>
+    <option value="Akatsuki scam">3. Akatsuki scam</option>
+    <option value="Rejoindre la team">4. Rejoindre la team</option>
+  </select>
+  <textarea id="message" placeholder="Explique ton problème ici..." rows="4"></textarea>
+  <br>
+  <button class="btn-whatsapp" onclick="envoyerWhatsApp()">ENVOYER VIA WHATSAPP</button>
+  <br>
+  <button class="btn-gmail" onclick="envoyerGmail()">ENVOYER VIA GMAIL</button>
+</div>
+
+<script>
+// METS TES INFOS ICI
+const MON_NUMERO_WHATSAPP = "+221766811715"; // <-- TON NUMÉRO WHATSAPP
+const MON_EMAIL_GMAIL = "tonemail@gmail.com"; // <-- TON GMAIL
+
+function envoyerWhatsApp(){
+  let nom = document.getElementById('nom').value;
+  let num = document.getElementById('numero').value;
+  let mail = document.getElementById('email').value;
+  let sujet = document.getElementById('sujet').value;
+  let msg = document.getElementById('message').value;
+  if(nom==="" || sujet===""){alert("Remplis ton nom et choisis un sujet");return;}
+  let texte = "🔥 FAMILLE AKATSUKI 🔥%0A%0ASujet: " + sujet + "%0ANom: " + nom + "%0AWhatsApp: " + num + "%0AGmail: " + mail + "%0AMessage: " + msg;
+  window.open("https://wa.me/" + MON_NUMERO_WHATSAPP + "?text=" + texte);
+}
+
+function envoyerGmail(){
+  let nom = document.getElementById('nom').value;
+  let num = document.getElementById('numero').value;
+  let mail =
